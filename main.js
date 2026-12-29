@@ -41,6 +41,14 @@ if (!calm) {
   document.querySelectorAll('.ink').forEach(s => { s.classList.add('wait'); pen.observe(s); });
 }
 
+// The header slides out as the footer slides in, by the same amount.
+const bar = document.querySelector('header.top'), foot = document.getElementById('hello');
+let due = 0;
+const slide = () => { due = 0; const h = bar.offsetHeight + 2, y = bar.matches(':focus-within') && bar.querySelector(':focus-visible') ? 0 : Math.max(0, Math.min(h, scrollY, innerHeight - foot.getBoundingClientRect().top)); bar.style.transform = y ? `translateY(${-y}px)` : ''; };
+const ask = () => { due ||= requestAnimationFrame(slide); };
+for (const e of ['scroll', 'resize', 'hashchange', 'focusin', 'focusout']) addEventListener(e, ask, {passive: true});
+ask();
+
 // Header: the page you're on turns gray. Project pages count as Work, articles as Journal.
 const nav = [...document.querySelectorAll('header.top nav a')], journal = document.getElementById('journal');
 let inJournal = false;
