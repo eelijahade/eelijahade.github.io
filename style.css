@@ -217,3 +217,10 @@ header.top nav a[aria-current]{color:#8f8d87}header.top nav a[aria-current]:hove
 .jlist{display:grid;gap:18px}.jlist .jc{display:grid;grid-template-columns:clamp(110px,13vw,230px) minmax(0,1fr);column-gap:20px;align-content:center}.jlist .jc>*{grid-column:2}.jlist .jart{grid-column:1;grid-row:1/5;width:100%;margin:0;align-self:center}
 @media(max-width:820px){.lead1,.split{grid-template-columns:minmax(0,1fr)}.strat .board{grid-auto-rows:29vw;gap:10px}}
 .jlist .tag{color:var(--ink)}
+/* The walk film. White (or black, in dark mode) melts into the page, so only the lines show. */
+.walk.film,.hero.h2x .walk.film{position:relative;width:100%;height:auto;aspect-ratio:3;overflow:hidden;margin-top:0;z-index:auto}
+.walk.film video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;background:none;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+.walk.film .lt{mix-blend-mode:multiply}:root[data-mode=dark] .walk.film .dk{mix-blend-mode:screen;filter:none}
+:root[data-mode=dark] .walk.film .lt,:root:not([data-mode=dark]) .walk.film .dk{display:none}
+@media(min-width:821px){.hero.h2x .walk.film{margin-top:-3vw}}
+@media(max-width:820px){.walk.film,.hero.h2x .walk.film{aspect-ratio:auto;height:clamp(300px,52vw,420px)}}
