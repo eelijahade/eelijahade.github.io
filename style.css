@@ -3,7 +3,7 @@
 @font-face{font-family:"Host Grotesk";src:url(fonts/host-grotesk.woff2) format("woff2");font-weight:300 800;font-display:swap}
 :root{color-scheme:light;--paper:#f5f4f0;--ink:#141413;--soft:#55534e;--rule:#141413;--bg:var(--paper);--band:#141413;--bandfg:#f5f4f0;--gold:#f5a01c;--goldband:#f5a01c;--btn:#141413;--btnfg:#f5f4f0;--red1:#96000f;--red2:#b71523;--shirt:#fff;--leg:#3a3a38;--kit:#0b0b0b;--hair:#0b0b0b;--hairline:#0b0b0b;--room:#fff;--roomline:#0b0b0b}
 :root[data-mode=dark]{color-scheme:dark;--paper:#151412;--ink:#f1eee6;--soft:#b5b0a5;--rule:#4d4a43;--band:#24221e;--bandfg:#f1eee6;--gold:#ffae33;--goldband:#d98a12;--btn:#ffae33;--btnfg:#141413;--red1:#5c0009;--red2:#7a0e18;--kit:#5a574f;--hair:#0a0a09;--hairline:#4a4741;--room:#35322c;--roomline:#d8d4c9}
-:root[data-mode=dark] :is(video,.board svg){filter:brightness(.92)}:root[data-mode=dark] video.bw{filter:grayscale(1) contrast(1.1) brightness(.85)}
+:root[data-mode=dark] :is(video,.frames svg){filter:brightness(.92)}:root[data-mode=dark] video.bw{filter:grayscale(1) contrast(1.1) brightness(.85)}
 :root[data-mode=dark] header.top{box-shadow:0 1px 0 #4d4a43}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
@@ -89,7 +89,7 @@ header.top .me{display:flex;align-items:center;gap:11px;padding-block:7px;font-w
 figure{margin:0}figcaption{margin-top:10px;font-size:15px;color:var(--soft);line-height:1.4}figcaption b{color:var(--ink)}.night figcaption b{color:var(--bandfg)}
 .think{display:grid;grid-template-columns:1fr 2fr;gap:12px 56px;border-top:5px solid var(--rule);padding-block:24px 44px}.think h2{font-size:clamp(21px,2vw,27px);line-height:1;letter-spacing:-.02em}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
-.board svg{border:3px solid var(--rule);width:100%;height:auto;background:var(--bg)}.board>div:nth-child(odd) svg{transform:rotate(-1.4deg)}.board>div:nth-child(even) svg{transform:rotate(1.2deg)}.board h3{margin:18px 0 4px}
+.frames svg{border:3px solid var(--rule);width:100%;height:auto;background:var(--bg)}.frames>div:nth-child(odd) svg{transform:rotate(-1.4deg)}.frames>div:nth-child(even) svg{transform:rotate(1.2deg)}.frames h3{margin:18px 0 4px}
 .slot{border:3px dashed var(--gold);padding:28px;max-width:none}
 .read{max-width:760px}.read h2{font-size:26px;margin-top:48px;line-height:1.05}.read p+p,.read h2+p{margin-top:18px}
 .who{display:grid;grid-template-columns:280px 1fr;gap:4px 40px;border-top:3px solid var(--rule);padding-block:18px}
@@ -230,3 +230,7 @@ header.top nav a[aria-current]{color:#8f8d87}header.top nav a[aria-current]:hove
 @media(max-width:820px){.hero.h2x h1.hi{font-size:13vw;padding-block:30px 26px}}
 /* Logo: grows and tilts on hover */
 .me img{transition:transform .28s cubic-bezier(.3,1.6,.5,1)}.me:focus-visible img{transform:scale(1.12) rotate(20deg)}@media(hover:hover){.me:hover img{transform:scale(1.12) rotate(20deg)}}
+/* Video first: two buttons under the headline line, and the small "Beyond the edit" list */
+.btns{display:flex;flex-wrap:wrap;gap:14px;max-width:none}.btn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 3px currentColor}.btn.ghost:hover{background:var(--gold);color:#141413;box-shadow:none}
+.also .who{grid-template-columns:minmax(0,150px) minmax(0,1fr);border-top-width:2px;padding-block:16px}.also>p{margin-bottom:22px}.also .who h3,.also .who p{margin:0}
+.compact .shead h2{text-wrap:balance}
