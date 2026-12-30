@@ -8,7 +8,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
 body{margin:0;transition:background-color .3s,color .3s;background:var(--paper);color:var(--ink);font:17px/1.55 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
-body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;background:url(media/grain.png) 0 0/256px}
+/* Paper grain is off. To bring it back: body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;background:url(media/grain.png) 0 0/256px} */
 h1,h2,h3,.kick,.btn,header.top a{font-family:Archivo,"Arial Black",sans-serif}
 h1,h2{font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.94;letter-spacing:-.03em;margin:0;text-wrap:balance}
 h1{font-size:clamp(33px,6.6vw,88px)}h2{font-size:clamp(28px,4.4vw,58px)}
@@ -259,3 +259,4 @@ header.top nav a[aria-current]{color:#8f8d87}header.top nav a[aria-current]:hove
 .hero.h2x{min-height:0;display:flex;flex-direction:column}.hero.h2x .walk.film.full{position:relative;inset:auto;height:auto;margin-top:-4vw}}
 /* The name has an outline in the page colour (white round black, black round white), so whatever passes behind it stays clear of the letters */
 .hero.h2x h1.hi{-webkit-text-stroke:.12em var(--paper);paint-order:stroke fill;stroke-linejoin:round}
+@media(max-width:820px){.walk.film.full video{-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}}
