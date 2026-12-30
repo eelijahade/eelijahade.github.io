@@ -248,3 +248,6 @@ header.top nav a[aria-current]{color:#8f8d87}header.top nav a[aria-current]:hove
 .hi>span{margin-right:-.5em;letter-spacing:0;text-align:left}.hi>span>span:first-child{font-stretch:97.4%}.hi>span>span:last-child{font-stretch:62%}
 @media(min-width:821px){.hero.h2x .clip:nth-child(1){top:5%}.hero.h2x .clip:nth-child(2){top:31%}.hero.h2x .clip:nth-child(3){top:5%}.hero.h2x .clip:nth-child(4){top:25%}.hero.h2x .clip:nth-child(5){top:36%}}
 @media(max-width:820px){.hero.h2x h1.hi{font-size:15vw;padding-block:26px 6px}.hero.h2x .clips{position:relative;z-index:3}}
+
+/* The walk is a full colour film now, drawn on the page's own background colour */
+.walk.film .lt,:root[data-mode=dark] .walk.film .dk{mix-blend-mode:normal;filter:none}
