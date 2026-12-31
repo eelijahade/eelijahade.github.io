@@ -35,6 +35,14 @@ for (const [name, id] of Object.entries(FILMS)) {
   v.replaceWith(f);
 }
 
+// "Play the film": the player opens in place of the loop. In the private preview the link goes to Behance instead.
+if (!document.querySelector('.preview')) document.querySelectorAll('[data-embed]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.src = a.dataset.embed; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true; f.title = 'The film';
+  a.parentNode.replaceChildren(f); f.focus();
+}));
+
 // Marker-pen doodles draw themselves when they come into view.
 if (!calm) {
   const pen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); pen.unobserve(e.target); } }), {threshold: .3});
