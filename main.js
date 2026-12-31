@@ -44,21 +44,25 @@ if (!calm) {
 // The header slides out as the footer slides in, by the same amount.
 const bar = document.querySelector('header.top'), foot = document.getElementById('hello');
 let due = 0;
-const slide = () => { due = 0; const h = bar.offsetHeight + 2, y = bar.matches(':focus-within') && bar.querySelector(':focus-visible') ? 0 : Math.max(0, Math.min(h, scrollY, innerHeight - foot.getBoundingClientRect().top)); bar.style.transform = y ? `translateY(${-y}px)` : ''; };
+const slide = () => { due = 0; const h = bar.offsetHeight + 2, y = bar.matches(':focus-within') && bar.querySelector(':focus-visible') ? 0 : bar.classList.contains('open') ? 0 : Math.max(0, Math.min(h, scrollY, innerHeight - foot.getBoundingClientRect().top)); bar.style.transform = y ? `translateY(${-y}px)` : ''; };
 const ask = () => { due ||= requestAnimationFrame(slide); };
 for (const e of ['scroll', 'resize', 'hashchange', 'focusin', 'focusout']) addEventListener(e, ask, {passive: true});
 ask();
 
-// Header: the page you're on turns gray. Project pages count as Work, articles as Journal.
-const nav = [...document.querySelectorAll('header.top nav a')], journal = document.getElementById('journal');
-let inJournal = false;
+// Header: the world you're in turns gray, on its own page and on every page inside it.
+const nav = [...document.querySelectorAll('#menu > a')];
 const mark = () => {
-  const on = document.querySelector('[data-view].on'), id = on ? on.id : (location.pathname.split('/').pop().replace('.html', '') || 'index');
-  const at = id === 'home' || id === 'index' ? (inJournal ? 'Journal' : '') : id === 'about' ? 'About' : id === 'editing-to-brands' ? 'Journal' : 'Work';
+  const at = (document.querySelector('[data-view].on') || document.querySelector('main')).dataset.world;
   nav.forEach(a => a.textContent === at ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 };
-if (journal) new IntersectionObserver(([e]) => { inJournal = e.isIntersecting; mark(); }, {rootMargin: '-45% 0px -45% 0px'}).observe(journal);
 mark();
+
+// Phone menu.
+const burger = document.getElementById('burger');
+const menu = open => { burger.setAttribute('aria-expanded', open); bar.classList.toggle('open', open); };
+burger.addEventListener('click', () => menu(!bar.classList.contains('open')));
+document.getElementById('menu').addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { menu(false); burger.focus(); } });
 
 // Preview only: every page lives in one file, so links swap views.
 if (document.body.classList.contains('preview')) {
